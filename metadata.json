@@ -1,0 +1,8 @@
+{
+  "name": "Egypt Tourism Booking Platform",
+  "description": "A comprehensive online booking and planning platform for domestic public and custom trips within Egypt, featuring real-time maps, custom itineraries, smart reviews, and Vodafone Cash payment validation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
