@@ -67,7 +67,7 @@ export default function AiAssistant({
             مرشدك السياحي الشخصي المدعوم بالذكاء الاصطناعي
           </div>
           <h2 className="text-2xl md:text-3.5xl font-serif font-bold text-gray-900 leading-tight">
-            NilePath Smart AI Tour Guide
+            El Jewar Tours AI Guide
           </h2>
           <p className="text-sm text-gray-500 leading-relaxed">
             التقِ بمساعدنا الرقمي الخبير بمعالم مصر والواحات والصحاري. يستجيب بلهجة مصرية ودودة ويرشدك إلى أفضل الخطط والتسعيرات بدقة فورية.

@@ -1,17 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Alex+Brush&family=Cairo:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-image: linear-gradient(to bottom, rgba(253, 253, 251, 0.4), rgba(253, 253, 251, 0.6)), url('https://d.top4top.io/p_3831gsmc21.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+  background-color: #F8F9FA;
   color: #1A1A1A;
 }
 
 h1, h2, h3, h4, .font-serif {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-alex {
+  font-family: 'Alex Brush', cursive;
 }
 
 .font-mono {
@@ -33,3 +38,4 @@ h1, h2, h3, h4, .font-serif {
 ::-webkit-scrollbar-thumb:hover {
   background: #C69C6D;
 }
+

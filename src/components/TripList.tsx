@@ -229,9 +229,19 @@ interface TripListProps {
   onBookTrip: (trip: Trip, seats: number, date: string) => void;
   showToast: (text: string, type?: 'success' | 'error' | 'info') => void;
   onShowAuth: () => void;
+  initialSearchDestination?: string;
+  setInitialSearchDestination?: (val: string) => void;
 }
 
-export default function TripList({ trips, currentUser, onBookTrip, showToast, onShowAuth }: TripListProps) {
+export default function TripList({ 
+  trips, 
+  currentUser, 
+  onBookTrip, 
+  showToast, 
+  onShowAuth,
+  initialSearchDestination,
+  setInitialSearchDestination
+}: TripListProps) {
   const { formatPrice } = useCurrency();
   const { language, isRtl } = useLanguage();
   const isAr = language === 'ar';
@@ -241,7 +251,13 @@ export default function TripList({ trips, currentUser, onBookTrip, showToast, on
   const [activeTrip, setActiveTrip] = useState<Trip | null>(null);
   const [bookingSeats, setBookingSeats] = useState(1);
   const [bookingDate, setBookingDate] = useState('');
-  const [searchDestination, setSearchDestination] = useState('');
+  const [searchDestination, setSearchDestination] = useState(initialSearchDestination || '');
+
+  useEffect(() => {
+    if (initialSearchDestination !== undefined) {
+      setSearchDestination(initialSearchDestination);
+    }
+  }, [initialSearchDestination]);
   const [durationFilter, setDurationFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [maxPrice, setMaxPrice] = useState(6000);

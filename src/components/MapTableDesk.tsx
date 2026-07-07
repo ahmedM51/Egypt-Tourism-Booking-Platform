@@ -69,9 +69,93 @@ const createCityIcon = (isSelected: boolean, isCairo: boolean) => {
 interface MapTableDeskProps {
   onPlanPrivateTrip: (destinationId: string) => void;
   showToast: (text: string, type?: 'success' | 'error' | 'info') => void;
+  onBookHotel?: (hotelName: string, pricePerNight: number) => void;
+  selectedCurrency?: string;
+  formatPrice?: (price: number) => string;
+  isAr?: boolean;
 }
 
-export default function MapTableDesk({ onPlanPrivateTrip, showToast }: MapTableDeskProps) {
+const CITY_HOTELS: Record<string, { name: string; nameAr: string; image: string; highlights: string; priceUSD: number }> = {
+  cairo: {
+    name: 'Four Seasons Nile Plaza',
+    nameAr: 'فور سيزونز نايل بلازا القاهرة',
+    image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&q=80&w=400',
+    highlights: '🏙️ Skyline Nile Panorama • 5.0 ★',
+    priceUSD: 240
+  },
+  giza: {
+    name: 'Marriott Mena House',
+    nameAr: 'مينا هاوس الهرم بالجيزة',
+    image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=400',
+    highlights: '🔺 Pyramids Facing Balcony • 5.0 ★',
+    priceUSD: 180
+  },
+  alexandria: {
+    name: 'Four Seasons San Stefano',
+    nameAr: 'فور سيزونز سان ستيفانو الإسكندرية',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400',
+    highlights: '🌊 Panoramic Sea View • 5.0 ★',
+    priceUSD: 200
+  },
+  luxor: {
+    name: 'Winter Palace Luxor',
+    nameAr: 'قصر الشتاء التاريخي بالأقصر',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400',
+    highlights: '👑 Royal Victorian Suite • 5.0 ★',
+    priceUSD: 140
+  },
+  aswan: {
+    name: 'Legend Old Cataract',
+    nameAr: 'أولد كاتاراكت الأسطوري بأسوان',
+    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=400',
+    highlights: '⛵ Historic Nile View • 5.0 ★',
+    priceUSD: 210
+  },
+  hurghada: {
+    name: 'Steigenberger Al Dau Beach',
+    nameAr: 'شتيجنبرجر ألدو بيتش الغردقة',
+    image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=400',
+    highlights: '🏖️ Lazy River & Private Beach • 5.0 ★',
+    priceUSD: 150
+  },
+  sharm: {
+    name: 'Four Seasons Resort Sharm',
+    nameAr: 'فور سيزونز ريزورت شرم الشيخ',
+    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=400',
+    highlights: '🤿 Coral Reef Reef Oasis • 5.0 ★',
+    priceUSD: 250
+  },
+  dahab: {
+    name: 'Le Meridien Dahab Resort',
+    nameAr: 'لو ميريديان دهب ريزورت',
+    image: 'https://images.unsplash.com/photo-1607038110804-cc83b7265db2?auto=format&fit=crop&q=80&w=400',
+    highlights: '🌊 Red Sea Lagoon Access • 4.8 ★',
+    priceUSD: 120
+  },
+  siwa: {
+    name: 'Adrere Amellal Eco-Lodge',
+    nameAr: 'أدرير أملال البيئي بسيوة',
+    image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=400',
+    highlights: '🕯️ Candlelit Salt Lodge • Unique Luxury',
+    priceUSD: 160
+  },
+  fayoum: {
+    name: 'Byoum Lakeside Hotel',
+    nameAr: 'بيوم ليك سايد الفيوم',
+    image: 'https://images.unsplash.com/photo-1472214222541-d510753a4907?auto=format&fit=crop&q=80&w=400',
+    highlights: '🦆 Quiet Lake View Lodge • 4.5 ★',
+    priceUSD: 100
+  }
+};
+
+export default function MapTableDesk({ 
+  onPlanPrivateTrip, 
+  showToast,
+  onBookHotel,
+  selectedCurrency = 'EGP',
+  formatPrice = (p) => `${p} ج.م`,
+  isAr = true
+}: MapTableDeskProps) {
   const [selectedCity, setSelectedCity] = useState(EGYPT_CITIES[0]);
   const [searchTerm, setSearchTerm] = useState('');
   const [regionFilter, setRegionFilter] = useState('all');
@@ -508,26 +592,72 @@ export default function MapTableDesk({ onPlanPrivateTrip, showToast }: MapTableD
 
             {/* Selected Destination Highlights Panel (Footer inside Card) */}
             <div className="p-5 bg-amber-50/40 border-t border-gray-100 space-y-4">
-              <div className="flex justify-between items-start">
-                <div className="text-right flex-1">
+              <div className="flex flex-col gap-3">
+                <div className="text-right">
                   <div className="inline-block px-2 py-0.5 bg-white border border-amber-100 rounded text-[9px] text-amber-700 font-bold mb-1" dir="rtl">
                     {getRegionLabel(getCityRegion(selectedCity.id))}
                   </div>
                   <h3 className="text-base font-bold text-gray-900">{selectedCity.nameAr} ({selectedCity.name})</h3>
-                  <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed" dir="rtl">
+                  <p className="text-xs text-gray-600 mt-1 leading-relaxed" dir="rtl">
                     {selectedCity.descriptionAr}
                   </p>
                 </div>
+
+                {/* City Landmarks Highlights list */}
+                <div className="text-right space-y-1.5" dir="rtl">
+                  <span className="text-[10px] uppercase font-bold text-gray-400">🏛️ أهم المعالم والآثار بالمدينة:</span>
+                  <div className="flex flex-wrap gap-1.5 justify-start md:justify-end">
+                    {selectedCity.highlights.map((h, idx) => (
+                      <span key={idx} className="bg-amber-100/60 text-amber-900 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-200/50">
+                        ✨ {h}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Featured Hotel details */}
+                {CITY_HOTELS[selectedCity.id] && (
+                  <div className="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-sm flex flex-col sm:flex-row gap-4 items-center mt-2" dir="rtl">
+                    <img 
+                      src={CITY_HOTELS[selectedCity.id].image} 
+                      alt={CITY_HOTELS[selectedCity.id].nameAr}
+                      className="w-full sm:w-24 h-24 rounded-xl object-cover"
+                    />
+                    <div className="flex-1 text-right space-y-1.5 w-full">
+                      <div className="flex justify-between items-center">
+                        <span className="text-[10px] uppercase tracking-wider text-amber-700 font-black">🏨 فندق الجوار الشريك المعتمد</span>
+                        <span className="text-xs font-black text-amber-600 font-mono">
+                          {formatPrice(selectedCurrency === 'EGP' ? CITY_HOTELS[selectedCity.id].priceUSD * 50 : CITY_HOTELS[selectedCity.id].priceUSD)} / {isAr ? 'ليلة' : 'night'}
+                        </span>
+                      </div>
+                      <h4 className="text-xs font-black text-gray-900">{CITY_HOTELS[selectedCity.id].nameAr}</h4>
+                      <p className="text-[10px] text-gray-400 font-bold">{CITY_HOTELS[selectedCity.id].highlights}</p>
+                      
+                      {onBookHotel && (
+                        <button
+                          onClick={() => {
+                            const hotel = CITY_HOTELS[selectedCity.id];
+                            const price = selectedCurrency === 'EGP' ? hotel.priceUSD * 50 : hotel.priceUSD;
+                            onBookHotel(hotel.name, price);
+                          }}
+                          className="w-full bg-amber-600 hover:bg-[#1A1A1A] text-white text-[10px] font-black py-2 rounded-lg transition-all shadow-sm cursor-pointer"
+                        >
+                          {isAr ? 'حجز وإرسال طلب غرفتك الآن ➔' : 'Book Room Now ➔'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2 pt-1">
+              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-gray-150">
                 <button 
                   onClick={() => onPlanPrivateTrip(selectedCity.id)}
-                  className="flex-1 bg-[#1A1A1A] hover:bg-[#C69C6D] text-white py-2.5 px-4 rounded-xl text-xs font-bold tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm"
+                  className="flex-1 bg-[#1A1A1A] hover:bg-amber-600 text-white py-2.5 px-4 rounded-xl text-xs font-bold tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm"
                   dir="rtl"
                 >
                   <Car className="w-3.5 h-3.5" />
-                  صمم رحلة خاصة إلى {selectedCity.nameAr}
+                  صمم رحلة وانتقالاً خاصاً بسيارة حديثة إلى {selectedCity.nameAr}
                 </button>
               </div>
             </div>

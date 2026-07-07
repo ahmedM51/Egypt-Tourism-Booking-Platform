@@ -18,7 +18,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.map-table': 'خريطة المعالم والألعاب',
     'nav.my-bookings': 'حجوزاتي والمدفوعات',
     'nav.reviews': 'آراء المسافرين والتقييم الذكي',
-    'nav.ai-chat': 'مساعد نيل باث الذكي',
+    'nav.ai-chat': 'مساعد الجوار الذكي',
     'nav.admin': 'إدارة النظام والتقارير',
     'nav.welcome': 'مرحباً بك،',
     'nav.login': 'تسجيل الدخول / حساب جديد',
@@ -34,7 +34,7 @@ const translations: Record<Language, Record<string, string>> = {
     'search.placeholder': 'ابحث عن وجهتك المفضلة (سيوة، الأقصر، أسوان، دهب)...',
 
     // Features Section
-    'features.title': 'لماذا يفضل المسافرون منصة "نيل باث"؟',
+    'features.title': 'لماذا يفضل المسافرون منصة "الجوار للرحلات"؟',
     'features.sub': 'نجمع بين أصالة الضيافة المصرية وأحدث تقنيات الذكاء الاصطناعي لرحلة آمنة لا تُنسى',
     'feat.1.title': 'تخطيط فوري مرن',
     'feat.1.desc': 'احسب سعر رحلتك الشارتر الخاصة بدقة مبهرة بناءً على المسافة ونوع السيارة وسعة الأفراد.',
@@ -68,8 +68,8 @@ const translations: Record<Language, Record<string, string>> = {
     // Authentication Dialog
     'auth.title_login': 'تسجيل الدخول إلى حسابك',
     'auth.title_register': 'إنشاء حساب جديد بالمنصة',
-    'auth.desc_login': 'ادخل البريد الإلكتروني وكلمة المرور لتتمكن من حجز تذاكر والحديث مع مساعد نيل باث الذكي.',
-    'auth.desc_register': 'سجل حسابك لتتمكن من حجز تذاكر والحديث مع مساعد نيل باث الذكي والتمتع بالرحلات.',
+    'auth.desc_login': 'ادخل البريد الإلكتروني وكلمة المرور لتتمكن من حجز تذاكر والحديث مع مساعد الجوار الذكي.',
+    'auth.desc_register': 'سجل حسابك لتتمكن من حجز تذاكر والحديث مع مساعد الجوار الذكي والتمتع بالرحلات.',
     'auth.email': 'البريد الإلكتروني',
     'auth.password': 'كلمة المرور',
     'auth.name': 'الاسم الكامل بالكامل',
@@ -94,7 +94,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.map-table': 'Destinations Map',
     'nav.my-bookings': 'My Bookings & Payments',
     'nav.reviews': 'Traveler Reviews & AI Sentiment',
-    'nav.ai-chat': 'NilePath AI Guide',
+    'nav.ai-chat': 'El Jewar AI Guide',
     'nav.admin': 'Admin Dashboard',
     'nav.welcome': 'Welcome,',
     'nav.login': 'Login / Signup',
@@ -110,7 +110,7 @@ const translations: Record<Language, Record<string, string>> = {
     'search.placeholder': 'Search your favorite destination (Siwa, Luxor, Aswan, Dahab)...',
 
     // Features Section
-    'features.title': 'Why Choose NilePath?',
+    'features.title': 'Why Choose El Jewar tours?',
     'features.sub': 'We combine authentic Egyptian hospitality with cutting-edge AI for a safe, unforgettable journey',
     'feat.1.title': 'Flexible Instant Planning',
     'feat.1.desc': 'Instantly calculate your private charter vehicle price based on precise route distance and capacity.',
@@ -144,8 +144,8 @@ const translations: Record<Language, Record<string, string>> = {
     // Authentication Dialog
     'auth.title_login': 'Log In to Your Account',
     'auth.title_register': 'Create a New Account',
-    'auth.desc_login': 'Enter your email and password to book tickets and chat with our NilePath AI Assistant.',
-    'auth.desc_register': 'Register your account to start booking tours and chat with our NilePath AI Assistant.',
+    'auth.desc_login': 'Enter your email and password to book tickets and chat with our El Jewar AI Assistant.',
+    'auth.desc_register': 'Register your account to start booking tours and chat with our El Jewar AI Assistant.',
     'auth.email': 'Email Address',
     'auth.password': 'Password',
     'auth.name': 'Full Name',
@@ -168,13 +168,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('nilepath_language');
+    const saved = localStorage.getItem('eljewar_language');
     return (saved as Language) || 'ar';
   });
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('nilepath_language', lang);
+    localStorage.setItem('eljewar_language', lang);
   };
 
   const t = (key: string): string => {
